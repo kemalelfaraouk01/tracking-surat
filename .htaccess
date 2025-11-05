@@ -1,0 +1,12 @@
+ <IfModule mod_rewrite.c>
+        RewriteEngine On
+
+        # Alihkan (redirect) permintaan .php ke URL tanpa ekstensi
+        RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.php [NC]
+        RewriteRule ^ /%1 [L,R=301]
+
+     # Secara internal, ubah URL tanpa ekstensi ke file .php yang sesuai
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^([^/]+)/?$ $1.php [L]
+</IfModule>
